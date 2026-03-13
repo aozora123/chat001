@@ -247,6 +247,7 @@ export const useChatStore = defineStore('chat', {
 
         // Clear current conversation if deleted
         if (this.currentConversation && this.currentConversation.id === id) {
+          this.stopPolling(); // Stop polling for group conversations
           this.currentConversation = null;
           this.messages = [];
         }
